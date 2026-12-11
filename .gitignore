@@ -1,0 +1,30 @@
+# 后端构建产物与运行时缓存
+pixgoBackend/target/
+pixgoBackend/data/
+pixgoBackend/run.log
+pixgoBackend/run.err
+pixgoBackend/.mvn/wrapper/maven-wrapper.jar
+
+# 前端
+pixgoFountend/node_modules/
+pixgoFountend/dist/
+pixgoFountend/vite.log
+
+# 便携版打包产物
+build/
+dist/
+data/
+.run*/
+.probe/
+
+# 旧 MySQL 时代的备份与导出（现在数据都是 data/ 下的 JSON）
+pixgo.rar
+pixgodatabase.sql
+.dsh-vision-toolkit/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

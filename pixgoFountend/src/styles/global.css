@@ -1,0 +1,134 @@
+:root {
+  --pg-bg: #0b0e14;
+  --pg-bg-soft: #11151f;
+  --pg-panel: rgba(22, 27, 38, 0.86);
+  --pg-panel-solid: #161b26;
+  --pg-border: rgba(255, 255, 255, 0.08);
+  --pg-border-strong: rgba(255, 255, 255, 0.16);
+  --pg-text: #e6ebf5;
+  --pg-text-dim: #8b95a8;
+  --pg-primary: #0096fa;
+  --pg-primary-soft: rgba(0, 150, 250, 0.16);
+  --pg-accent: #a855f7;
+  --pg-danger: #ff5470;
+  --pg-radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 12% -10%, rgba(0, 150, 250, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 92% 0%, rgba(168, 85, 247, 0.14), transparent 62%),
+    var(--pg-bg);
+  color: var(--pg-text);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+a {
+  color: var(--pg-primary);
+  text-decoration: none;
+}
+
+.pg-card {
+  background: var(--pg-panel);
+  border: 1px solid var(--pg-border);
+  border-radius: var(--pg-radius);
+  backdrop-filter: blur(10px);
+}
+
+.pg-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--pg-text-dim);
+  margin-bottom: 6px;
+}
+
+.pg-hint {
+  font-size: 12px;
+  color: var(--pg-text-dim);
+  line-height: 1.7;
+}
+
+/* Element Plus 主色微调 */
+html.dark {
+  --el-color-primary: #0096fa;
+  --el-color-primary-light-3: #3fb0ff;
+  --el-color-primary-light-5: #6ac3ff;
+  --el-color-primary-light-7: #96d5ff;
+  --el-color-primary-light-8: #b3e1ff;
+  --el-color-primary-light-9: #d1eeff;
+  --el-color-primary-dark-2: #0079c9;
+  --el-bg-color: #161b26;
+  --el-bg-color-overlay: #1b2130;
+  --el-border-color: rgba(255, 255, 255, 0.12);
+  --el-border-color-light: rgba(255, 255, 255, 0.09);
+  --el-fill-color-blank: #121722;
+}
+
+.el-card,
+.el-drawer,
+.el-dialog {
+  background: var(--pg-panel-solid) !important;
+}
+/* 移动端基础修正 */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overscroll-behavior-y: none;
+  overflow-x: hidden;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+@media (max-width: 820px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .el-message-box {
+    width: 90vw !important;
+    max-width: 420px;
+  }
+  .el-message {
+    min-width: auto;
+    max-width: 92vw;
+  }
+  .el-dialog__headerbtn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
