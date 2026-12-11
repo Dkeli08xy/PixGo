@@ -10,6 +10,9 @@ pixgoFountend/node_modules/
 pixgoFountend/dist/
 pixgoFountend/vite.log
 
+# 前端产物（构建时由 pixgoFountend/dist 拷进 static，不入库）
+pixgoBackend/src/main/resources/static/
+
 # 便携版打包产物
 build/
 dist/

@@ -85,17 +85,21 @@ powershell -ExecutionPolicy Bypass -File tools\build-portable.ps1
 
 ## 发到 GitHub
 
-1. `git init` 后提交（`.gitignore` 已排除 `build/`、`dist/`、`data/`、`node_modules/`）。
-2. `pixgoFountend` 用 `npm ci` 还原依赖，`pixgoBackend` 用 `./mvnw` 构建，两者都不用提交产物。
-3. 打 tag 即出包：`.github/workflows/release.yml` 在 `v*` tag 上用 windows-latest 跑 `tools/build-portable.ps1`，
-   把 `dist/PixGo-*-win64.zip` 作为 release 资产上传。所以发版只要：
+仓库：<https://github.com/Dkeli08xy/PixGo>（`main` 分支，`tools/update.properties` 里 `repo=Dkeli08xy/PixGo`）。
 
-   ```bash
-   # 改 pom.xml 的 <version> 后
-   git commit -am "release: v1.0.1" && git tag v1.0.1 && git push --tags
-   ```
+- 提交的只有源码和打包脚本：`.gitignore` 已排除 `build/`、`dist/`、`data/`、`node_modules/`、
+  `pixgoBackend/src/main/resources/static/`（前端产物由构建时生成）、旧 MySQL 备份 `pixgo.rar` / `pixgodatabase.sql`。
+- 打 tag 即出包：`.github/workflows/release.yml` 在 `v*` tag 上用 windows-latest 跑 `tools/build-portable.ps1`，
+  把 `dist/PixGo-*-win64.zip` 作为 release 资产上传。所以发版只要：
 
-4. 仓库建好后，把用户手里的 `update.properties` 改成 `repo=你的用户名/仓库名`，自动更新就开始工作。
+  ```bash
+  # 先改 pixgoBackend/pom.xml 的 <version>，提交后
+  git commit -am "release: v1.0.1" && git tag v1.0.1 && git push && git push --tags
+  ```
+
+- 已经装好的用户下次启动就会看到「发现新版本」，按 Y 自动下载替换。所以 `version.properties`
+  和 release 资产名必须来自同一个 pom `<version>`——不要手工改 tag 名之外的地方。
+- 手动触发：仓库 Actions 页面选 `release` → Run workflow（只上传 artifact，不建 release）。
 
 ## 开发模式
 
