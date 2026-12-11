@@ -109,3 +109,10 @@ To move the data directory, add `java-options=-Dpixgo.data-dir=D:\PixGoData` und
 - "Port in use": PixGo may already be running — open <http://127.0.0.1:8080/>; to change the port, add `java-options=-Dserver.port=8090` to `app\PixGo.cfg`.
 - Antivirus warning: small unsigned exes are often flagged; add it to your trusted list.
 - Images fail to load: set an HTTP proxy under Settings → Network (Pixiv needs one in some regions).
+
+## License / 许可证
+
+MIT © 2026 Dkeli08xy — free to use, modify and redistribute; keep the copyright and license notice.
+MIT 许可，可自由使用、修改、再分发，保留版权与许可声明即可。
+Downloaded works belong to their original authors; please respect pixiv's terms and the artists' wishes.
+下载到的作品版权归原作者，转载/二创请遵守 pixiv 条款与作者意愿。
